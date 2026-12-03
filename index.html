@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Éclaireuses et Éclaireurs Unionistes de Côte d'Ivoire — Région de Bouaké</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* ==========================================================================
+       EEUCI — Région de Bouaké | Charte Graphique Institutionnelle
+       Dominante : Vert Forêt (#14532D) & Bleu Nuit (#0F172A)
+       Accent Régional Bouaké : Orange Ambré (#F28C28)
+       ========================================================================== */
+
+    :root {
+      --region-orange: #f28c28;
+      --region-orange-deep: #d97706;
+      --region-orange-soft: rgba(242, 140, 40, 0.14);
+      --region-orange-border: rgba(242, 140, 40, 0.42);
+
+      --green-dark: #14532d;
+      --green-mid: #166534;
+      --green-bright: #22c55e;
+      --navy: #0f172a;
+      --snap-blue: #0ea5e9;
+      --danger: #dc2626;
+
+      --bg-page: #f4f6f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #dbe2ea;
+
+      --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-card: 0 20px 46px rgba(15, 23, 42, 0.12);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --ease: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body.dark-theme {
+      --bg-page: #0b1117;
+      --bg-surface: #131c24;
+      --bg-subtle: #1a2530;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-color: #263442;
+      --shadow-card: 0 22px 48px rgba(0, 0, 0, 0.55);
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      line-height: 1.55;
+      transition: background-color var(--ease), color var(--ease);
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Fond arrière global sobre avec l'image "2" */
+    .site-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background-color: var(--bg-page);
+    }
+
+    .site-bg-layer__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.11;
+      filter: grayscale(15%);
+    }
+
+    .site-bg-layer__overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 92% 8%, rgba(242, 140, 40, 0.12), transparent 42%),
+        linear-gradient(180deg, rgba(244, 246, 245, 0.86) 0%, rgba(244, 246, 245, 0.94) 100%);
+    }
+
+    body.dark-theme .site-bg-layer__img {
+      opacity: 0.1;
+    }
+
+    body.dark-theme .site-bg-layer__overlay {
+      background:
+        radial-gradient(circle at 92% 8%, rgba(242, 140, 40, 0.14), transparent 42%),
+        linear-gradient(180deg, rgba(11, 17, 23, 0.88) 0%, rgba(11, 17, 23, 0.96) 100%);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       BADGES LOGO (Double anneau : Vert institutionnel + Accent régional #F28C28)
+       ========================================================================== */
+    .logo-badge {
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--green-dark);
+      box-shadow:
+        0 0 0 2px var(--region-orange),
+        0 10px 24px rgba(15, 23, 42, 0.16);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-badge--hero {
+      width: 148px;
+      height: 148px;
+      padding: 7px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .logo-badge--lg {
+      width: 112px;
+      height: 112px;
+      padding: 6px;
+      margin: 0 auto 1rem;
+    }
+
+    .logo-badge--header {
+      width: 66px;
+      height: 66px;
+      padding: 4px;
+      border-width: 2.5px;
+    }
+
+    .logo-badge--banner {
+      width: 108px;
+      height: 108px;
+      padding: 6px;
+      margin: 0;
+      border-color: #ffffff;
+      box-shadow:
+        0 0 0 3px var(--region-orange),
+        0 14px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .logo-badge--md {
+      width: 64px;
+      height: 64px;
+      padding: 3px;
+    }
+
+    .logo-badge--sm {
+      width: 40px;
+      height: 40px;
+      padding: 2px;
+      border-width: 2px;
+      box-shadow: 0 0 0 1.5px var(--region-orange);
+    }
+
+    .logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--green-dark);
+      color: #ffffff;
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .logo-fallback span {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--region-orange);
+      letter-spacing: 0.08em;
+    }
+
+    .logo-fallback--sm {
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       PAGES 1, 2 & 3 : ACCUEIL, INSCRIPTION & CONNEXION
+       ========================================================================== */
+    .auth-screen {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(242, 140, 40, 0.22), transparent 45%),
+        linear-gradient(145deg, rgba(11, 36, 22, 0.9) 0%, rgba(15, 23, 42, 0.94) 100%);
+    }
+
+    .auth-screen__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .auth-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-top: 4px solid var(--region-orange);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.6rem, 4vw, 2.5rem);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+
+    .auth-card--wide {
+      max-width: 650px;
+      text-align: left;
+    }
+
+    .auth-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .mini-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .btn-back {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      color: var(--region-orange-deep);
+    }
+
+    body.dark-theme .btn-back,
+    body.dark-theme .mini-brand,
+    body.dark-theme .region-label {
+      color: var(--region-orange);
+    }
+
+    .eyebrow {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--region-orange-deep);
+    }
+
+    .region-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0.2rem 0 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--region-orange-deep);
+    }
+
+    .region-label::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--region-orange);
+    }
+
+    .landing-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 1.76rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .landing-location {
+      margin: 0.45rem 0 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pill-tag {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--region-orange-soft);
+      color: #9a3412;
+      border: 1px solid var(--region-orange-border);
+      margin-bottom: 1.35rem;
+    }
+
+    body.dark-theme .pill-tag {
+      color: #fdba74;
+    }
+
+    .pill-tag--light {
+      background: rgba(242, 140, 40, 0.22);
+      color: #ffedd5;
+      border-color: rgba(242, 140, 40, 0.65);
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       BOUTONS & CHAMPS DE FORMULAIRE
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--ease), background-color var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn--primary {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+      box-shadow: 0 4px 12px rgba(20, 83, 45, 0.2);
+    }
+
+    .btn--primary:hover:not(:disabled) {
+      background-color: var(--green-mid);
+      border-color: var(--region-orange);
+    }
+
+    .btn--accent {
+      background-color: var(--region-orange);
+      color: #0f172a;
+      border-color: var(--region-orange);
+      box-shadow: 0 4px 14px rgba(242, 140, 40, 0.28);
+    }
+
+    .btn--accent:hover:not(:disabled) {
+      background-color: #e07b16;
+      border-color: #e07b16;
+      color: #ffffff;
+    }
+
+    .btn--secondary {
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn--secondary:hover {
+      border-color: var(--region-orange);
+      color: var(--region-orange-deep);
+    }
+
+    body.dark-theme .btn--secondary:hover {
+      color: var(--region-orange);
+    }
+
+    .btn--compact {
+      width: auto;
+      padding: 0 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .form-heading {
+      margin: 0.2rem 0 0.45rem;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .form-subtitle {
+      margin: 0 0 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .field--full {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+      text-align: left;
+    }
+
+    .field-label {
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .req {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    .field-input {
+      width: 100%;
+      padding: 0.78rem 0.92rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      transition: border-color var(--ease), box-shadow var(--ease), background-color var(--ease);
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--region-orange);
+      box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.16);
+      background-color: var(--bg-surface);
+    }
+
+    .form-alert {
+      min-height: 1.25rem;
+      margin: 0.2rem 0 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .form-alert.is-ok {
+      color: var(--green-dark);
+    }
+
+    .auth-footer-note {
+      margin: 1.2rem 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .text-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--region-orange-deep);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       PAGE 4 : INTERFACE RÉELLE DU SITE (Header, Navigation, Visuels, Footer)
+       ========================================================================== */
+    .portal {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem clamp(1rem, 3vw, 2.5rem);
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .site-header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-dark) 0%, var(--region-orange) 50%, var(--green-dark) 100%);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: inherit;
+      min-width: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.93rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-region {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 2px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--region-orange-deep);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    body.dark-theme .brand-region {
+      color: var(--region-orange);
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-btn {
+      position: relative;
+      background: none;
+      border: none;
+      padding: 0.52rem 0.95rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: background-color var(--ease), color var(--ease);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--region-orange-soft);
+      color: var(--region-orange-deep);
+    }
+
+    body.dark-theme .nav-btn:hover {
+      color: var(--region-orange);
+    }
+
+    .nav-btn.is-active {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      box-shadow: inset 0 -2.5px 0 var(--region-orange);
+    }
+
+    .unread-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      margin-left: 5px;
+      border-radius: 999px;
+      background-color: var(--region-orange);
+      color: #0f172a;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-switch {
+      width: 50px;
+      height: 27px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--navy);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .theme-knob {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--region-orange);
+      transition: transform var(--ease);
+    }
+
+    body.dark-theme .theme-knob {
+      transform: translateX(22px);
+    }
+
+    .btn-logout {
+      padding: 0.46rem 0.88rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-logout:hover {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .portal-main {
+      flex: 1;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 1.8rem clamp(1rem, 3vw, 2rem);
+    }
+
+    /* Bannière Accueil */
+    .hero-banner {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 20%, rgba(242, 140, 40, 0.35), transparent 46%),
+        linear-gradient(125deg, rgba(20, 83, 45, 0.92) 0%, rgba(15, 23, 42, 0.95) 100%);
+      color: #ffffff;
+      border-left: 6px solid var(--region-orange);
+      margin-bottom: 1.65rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .hero-banner__bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .hero-banner__inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      flex-wrap: wrap;
+      padding: clamp(1.6rem, 4vw, 2.5rem);
+    }
+
+    .hero-banner__title {
+      margin: 0.25rem 0 0.35rem;
+      font-size: clamp(1.38rem, 3vw, 2rem);
+      font-weight: 800;
+    }
+
+    .hero-banner__meta {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+
+    /* Cartes illustrées */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .panel-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.3rem, 3vw, 1.85rem);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+    }
+
+    .visual-card {
+      padding: 0;
+      overflow: hidden;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .visual-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--region-orange-border);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+    }
+
+    .visual-card__media {
+      position: relative;
+      height: 170px;
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      overflow: hidden;
+    }
+
+    .visual-card__media img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visual-card__media--chat {
+      background: linear-gradient(135deg, #0369a1, #14532d);
+    }
+
+    .visual-card__media--ia {
+      background: linear-gradient(135deg, #14532d, #0f172a);
+    }
+
+    .visual-card__media--about {
+      background: linear-gradient(135deg, #9a3412, #0f172a);
+    }
+
+    .visual-card__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.74) 100%);
+    }
+
+    .visual-card__badge {
+      position: relative;
+      z-index: 2;
+      padding: 0.28rem 0.78rem;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(15, 23, 42, 0.86);
+      color: #ffffff;
+      border-left: 3px solid var(--region-orange);
+    }
+
+    .visual-card__body {
+      flex: 1;
+      padding: 1.35rem 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .visual-card__body h3 {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 800;
+    }
+
+    .visual-card__body p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       DISCUSSIONS PRIVÉES & SALON GÉNÉRAL ENTRE MEMBRES CONNECTÉS
+       ========================================================================== */
+    .snap-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .snap-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .snap-friends {
+      justify-content: flex-start;
+    }
+
+    .snap-friends__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .snap-friends__head h3 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+    }
+
+    .snap-badge {
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      background-color: var(--region-orange-soft);
+      color: #9a3412;
+      border: 1px solid var(--region-orange-border);
+    }
+
+    body.dark-theme .snap-badge {
+      color: #fdba74;
+    }
+
+    .filter-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background-color: var(--bg-subtle);
+      padding: 0.28rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .filter-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.42rem 0.5rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color var(--ease), color var(--ease);
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--green-dark);
+      color: #ffffff;
+    }
+
+    .friends-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 410px;
+      overflow-y: auto;
+    }
+
+    .friend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color var(--ease), background-color var(--ease);
+    }
+
+    .friend-item--room {
+      border-color: rgba(20, 83, 45, 0.35);
+      background-color: rgba(20, 83, 45, 0.06);
+    }
+
+    body.dark-theme .friend-item--room {
+      background-color: rgba(34, 197, 94, 0.08);
+    }
+
+    .friend-item:hover,
+    .friend-item.is-selected {
+      border-color: var(--region-orange);
+      background-color: var(--region-orange-soft);
+    }
+
+    .friend-item__info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .friend-item__info strong {
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .friend-item__info span {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .snap-avatar {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-dark), var(--navy));
+      border: 2px solid var(--region-orange);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .snap-avatar--sm {
+      width: 40px;
+      height: 40px;
+      font-size: 0.82rem;
+    }
+
+    .presence-dot {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #94a3b8;
+      border: 2px solid var(--bg-surface);
+    }
+
+    .presence-dot.is-online {
+      background-color: var(--green-bright);
+    }
+
+    .snap-chat__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .snap-peer {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .ephemeral-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.82rem;
+      border-radius: 999px;
+      background-color: var(--region-orange-soft);
+      border: 1px solid var(--region-orange-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .snap-empty {
+      margin: auto;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    .snap-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      max-width: 82%;
+    }
+
+    .snap-row--me {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .snap-row--peer {
+      align-self: flex-start;
+      align-items: flex-start;
+    }
+
+    .snap-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .snap-msg {
+      padding: 0.65rem 0.95rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.92rem;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .snap-msg--me {
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-color: var(--green-dark);
+      border-right: 4px solid var(--region-orange);
+    }
+
+    .snap-msg--peer {
+      border-left: 4px solid var(--green-dark);
+    }
+
+    /* ==========================================================================
+       IA SCOUTE & EN CONSTRUCTION
+       ========================================================================== */
+    .ia-banner-strip {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title {
+      margin: 0 0 0.2rem;
+      font-size: 1.26rem;
+      font-weight: 800;
+    }
+
+    .muted-text {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .suggestions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .suggestion-chip {
+      padding: 0.42rem 0.84rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--ease), background-color var(--ease), color var(--ease);
+    }
+
+    .suggestion-chip:hover {
+      border-color: var(--region-orange);
+      background-color: var(--region-orange-soft);
+      color: #9a3412;
+    }
+
+    body.dark-theme .suggestion-chip:hover {
+      color: #fdba74;
+    }
+
+    .messages-feed {
+      height: 370px;
+      overflow-y: auto;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .bubble {
+      max-width: 84%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      word-break: break-word;
+    }
+
+    .bubble p {
+      margin: 0;
+      color: inherit;
+    }
+
+    .bubble__author {
+      display: block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      opacity: 0.85;
+      margin-bottom: 0.25rem;
+    }
+
+    .bubble--self,
+    .bubble--user {
+      align-self: flex-end;
+      background-color: var(--green-dark);
+      color: #ffffff;
+      border-right: 3px solid var(--region-orange);
+    }
+
+    .bubble--bot {
+      align-self: flex-start;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--region-orange);
+      color: var(--text-main);
+    }
+
+    .composer {
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .construction-card {
+      max-width: 620px;
+      margin: 2rem auto;
+      text-align: center;
+      align-items: center;
+      padding: 3rem 2rem;
+      border-top: 4px solid var(--region-orange);
+    }
+
+    /* ==========================================================================
+       PIED DE PAGE & RESPONSIVE
+       ========================================================================== */
+    .site-footer {
+      position: relative;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 1.15rem clamp(1rem, 3vw, 2.5rem);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -1px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-dark) 0%, var(--region-orange) 50%, var(--green-dark) 100%);
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .footer-links button:hover {
+      color: var(--region-orange-deep);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 780px) {
+      .site-header {
+        flex-wrap: wrap;
+      }
+      .main-nav {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        padding-top: 0.55rem;
+        border-top: 1px solid var(--border-color);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fond d'écran global avec l'image "2" -->
+  <div class="site-bg-layer" aria-hidden="true">
+    <img src="2.png" alt="" class="site-bg-layer__img" data-img-slot="2" />
+    <div class="site-bg-layer__overlay"></div>
+  </div>
+
+  <!-- =====================================================================
+       PAGE 1 : ACCUEIL
+       ===================================================================== -->
+  <section id="view-landing" class="auth-screen">
+    <img src="2.png" alt="" class="auth-screen__bg" data-img-slot="2" aria-hidden="true" />
+    <div class="auth-card">
+      <div class="logo-badge logo-badge--hero">
+        <img
+          src="1.png"
+          alt="Logo Éclaireuses et Éclaireurs Unionistes de Côte d'Ivoire — Région de Bouaké"
+          class="logo-img"
+          data-img-slot="1"
+        />
+        <div class="logo-fallback" aria-hidden="true">
+          <strong>EEUCI</strong>
+          <span>BOUAKÉ</span>
+        </div>
+      </div>
+
+      <p class="region-label">RÉGION DE BOUAKÉ</p>
+      <h1 class="landing-title">Éclaireuses et Éclaireurs<br />Unionistes de Côte d'Ivoire</h1>
+      <p class="landing-location">Bouaké • Katiola • Sakassou</p>
+      <span class="pill-tag">Portail numérique régional</span>
+
+      <div class="auth-actions">
+        <button type="button" id="btn-open-register" class="btn btn--primary">
+          Créer un compte →
+        </button>
+        <button type="button" id="btn-open-login" class="btn btn--secondary">
+          J'ai déjà un compte →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 2 : FORMULAIRE D'INSCRIPTION
+       ===================================================================== -->
+  <section id="view-register" class="auth-screen is-hidden">
+    <img src="2.png" alt="" class="auth-screen__bg" data-img-slot="2" aria-hidden="true" />
+    <div class="auth-card auth-card--wide">
+      <div class="auth-topbar">
+        <button type="button" class="btn-back" data-target="landing">← Retour à l'accueil</button>
+        <div class="mini-brand">
+          <div class="logo-badge logo-badge--sm">
+            <img src="1.png" alt="Logo EEUCI" class="logo-img" data-img-slot="1" />
+          </div>
+          <span>Région de Bouaké</span>
+        </div>
+      </div>
+
+      <p class="form-subtitle">Inscris-toi maintenant et profite de cette opportunité numérique</p>
+      <h2 class="form-heading">Formulaire d'inscription</h2>
+
+      <form id="register-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="reg-nom" class="field-label">Nom<span class="req">*</span></label>
+            <input type="text" id="reg-nom" class="field-input" required autocomplete="family-name" placeholder="Ex : BEDA" />
+          </div>
+
+          <div class="field">
+            <label for="reg-prenoms" class="field-label">Prénoms<span class="req">*</span></label>
+            <input type="text" id="reg-prenoms" class="field-input" required autocomplete="given-name" placeholder="Ex : Gaël" />
+          </div>
+
+          <div class="field">
+            <label for="reg-district" class="field-label">District<span class="req">*</span></label>
+            <select id="reg-district" class="field-input" required>
+              <option value="District de Bouaké">District de Bouaké</option>
+              <option value="District de Katiola">District de Katiola</option>
+              <option value="District de Sakassou">District de Sakassou</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="reg-groupe" class="field-label">Groupe<span class="req">*</span></label>
+            <input type="text" id="reg-groupe" class="field-input" required placeholder="Ex : Groupe Béthanie" />
+          </div>
+
+          <div class="field field--full">
+            <label for="reg-fonction" class="field-label">Fonction ou branche<span class="req">*</span></label>
+            <input type="text" id="reg-fonction" class="field-input" required placeholder="Ex : Éclaireur, Routier, Cheftaine, Chef d'unité..." />
+          </div>
+
+          <div class="field">
+            <label for="reg-pass" class="field-label">Mot de passe personnel<span class="req">*</span></label>
+            <input type="password" id="reg-pass" class="field-input" required minlength="4" placeholder="Minimum 4 caractères" />
+          </div>
+
+          <div class="field">
+            <label for="reg-pass-confirm" class="field-label">Confirmer le mot de passe<span class="req">*</span></label>
+            <input type="password" id="reg-pass-confirm" class="field-input" required minlength="4" placeholder="Répète ton mot de passe" />
+          </div>
+        </div>
+
+        <p id="register-msg" class="form-alert" role="alert"></p>
+
+        <button type="submit" class="btn btn--primary">Valider mon inscription</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 3 : CONNEXION
+       ===================================================================== -->
+  <section id="view-login" class="auth-screen is-hidden">
+    <img src="2.png" alt="" class="auth-screen__bg" data-img-slot="2" aria-hidden="true" />
+    <div class="auth-card">
+      <div class="auth-topbar">
+        <button type="button" class="btn-back" data-target="landing">← Retour à l'accueil</button>
+      </div>
+
+      <div class="logo-badge logo-badge--lg">
+        <img
+          src="1.png"
+          alt="Logo EEUCI Région de Bouaké"
+          class="logo-img"
+          data-img-slot="1"
+        />
+        <div class="logo-fallback" aria-hidden="true">
+          <strong>EEUCI</strong>
+          <span>BOUAKÉ</span>
+        </div>
+      </div>
+
+      <p class="eyebrow">ACCÈS MEMBRE</p>
+      <h2 class="form-heading">Connexion confidentielle</h2>
+      <p class="form-subtitle">Entre ton nom et ton mot de passe personnel pour accéder à l'espace régional.</p>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-nom" class="field-label">Nom de famille<span class="req">*</span></label>
+          <input type="text" id="login-nom" class="field-input" required autocomplete="family-name" placeholder="Ton nom d'inscription" />
+        </div>
+
+        <div class="field">
+          <label for="login-pass" class="field-label">Mot de passe personnel<span class="req">*</span></label>
+          <input type="password" id="login-pass" class="field-input" required autocomplete="current-password" placeholder="Ton mot de passe secret" />
+        </div>
+
+        <p id="login-msg" class="form-alert" role="alert"></p>
+
+        <button type="submit" class="btn btn--primary">Accéder à la Région →</button>
+      </form>
+
+      <p class="auth-footer-note">
+        Tu n'as pas encore de compte ?
+        <button type="button" id="btn-to-register" class="text-link">Créer un compte</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       PAGE 4 : INTERFACE RÉELLE DU SITE
+       ===================================================================== -->
+  <div id="view-portal" class="portal is-hidden">
+
+    <!-- EN-TÊTE ET NAVIGATION PRINCIPALE -->
+    <header class="site-header">
+      <a href="#accueil" class="brand" data-nav="accueil">
+        <div class="logo-badge logo-badge--header">
+          <img
+            src="1.png"
+            alt="Logo Éclaireuses et Éclaireurs Unionistes de Côte d'Ivoire - Région de Bouaké"
+            class="logo-img"
+            data-img-slot="1"
+          />
+          <div class="logo-fallback logo-fallback--sm" aria-hidden="true">EEUCI</div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Éclaireuses et Éclaireurs Unionistes de Côte d'Ivoire</span>
+          <span class="brand-region">Région de Bouaké</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-btn is-active" data-nav="accueil">Accueil</button>
+        <button type="button" class="nav-btn" data-nav="chat">
+          Discussions <span id="nav-unread-badge" class="unread-pill is-hidden">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav="ia">IA Scoute</button>
+        <button type="button" class="nav-btn" data-nav="apropos">À propos</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-switch" class="theme-switch" aria-label="Basculer le thème clair ou sombre" title="Mode Clair / Sombre">
+          <span class="theme-knob"></span>
+        </button>
+        <button type="button" id="btn-logout" class="btn-logout">Déconnexion</button>
+      </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL DES ONGLETS -->
+    <main class="portal-main">
+
+      <!-- 4.1 ONGLET ACCUEIL -->
+      <section id="panel-accueil" class="portal-panel">
+        <div class="hero-banner">
+          <img
+            src="2.png"
+            alt="Rassemblement scout de la Région de Bouaké"
+            class="hero-banner__bg"
+            data-img-slot="2"
+          />
+          <div class="hero-banner__inner">
+            <div class="logo-badge logo-badge--banner hero-banner__logo">
+              <img src="1.png" alt="Logo Région de Bouaké" class="logo-img" data-img-slot="1" />
+            </div>
+            <div class="hero-banner__copy">
+              <span class="pill-tag pill-tag--light">Membre connecté</span>
+              <h2 id="user-greeting" class="hero-banner__title">Fraternelle salutation !</h2>
+              <p id="user-details" class="hero-banner__meta">Région de Bouaké</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="panel-card visual-card">
+            <div class="visual-card__media visual-card__media--chat">
+              <img src="3.png" alt="Discussions entre scouts" data-img-slot="3" />
+              <span class="visual-card__badge">Discussions Directes</span>
+            </div>
+            <div class="visual-card__body">
+              <h3>Messages entre membres</h3>
+              <p>Discute dans le salon général avec tous les membres connectés ou en privé, avec option de messages éphémères.</p>
+              <button type="button" class="btn btn--primary" data-nav="chat">Ouvrir mes discussions →</button>
+            </div>
+          </article>
+
+          <article class="panel-card visual-card">
+            <div class="visual-card__media visual-card__media--ia">
+              <img src="5.png" alt="Assistant IA Scoute" data-img-slot="5" />
+              <span class="visual-card__badge">Manuel & Actualités</span>
+            </div>
+            <div class="visual-card__body">
+              <h3>IA pour le Scoutisme</h3>
+              <p>Interroge le Manuel de Formation EEUCI (Stage d'Initiation), la FIS, l'OMMS et accède aux actualités officielles.</p>
+              <button type="button" class="btn btn--accent" data-nav="ia">Interroger l'IA Scoute →</button>
+            </div>
+          </article>
+
+          <article class="panel-card visual-card">
+            <div class="visual-card__media visual-card__media--about">
+              <img src="2.png" alt="Région de Bouaké" data-img-slot="2" />
+              <span class="visual-card__badge">Informations</span>
+            </div>
+            <div class="visual-card__body">
+              <h3>À propos</h3>
+              <p>Espace de présentation officielle actuellement en cours de construction.</p>
+              <button type="button" class="btn btn--secondary" data-nav="apropos">Voir la page →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4.2 ONGLET DISCUSSIONS -->
+      <section id="panel-chat" class="portal-panel is-hidden">
+        <div class="snap-layout">
+          <aside class="panel-card snap-friends">
+            <div class="snap-friends__head">
+              <h3>Discussions</h3>
+              <span id="online-count" class="snap-badge">0 en ligne</span>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Filtrer les membres">
+              <button type="button" id="filter-online-btn" class="filter-tab is-active">En ligne</button>
+              <button type="button" id="filter-all-btn" class="filter-tab">Tous les inscrits</button>
+            </div>
+
+            <button type="button" id="room-general-btn" class="friend-item friend-item--room is-selected">
+              <div class="snap-avatar snap-avatar--sm">
+                🌐
+                <span class="presence-dot is-online"></span>
+              </div>
+              <div class="friend-item__info">
+                <strong>Salon Général (Connectés)</strong>
+                <span id="general-room-sub">Tous les membres connectés</span>
+              </div>
+              <span id="general-unread-pill" class="unread-pill is-hidden">0</span>
+            </button>
+
+            <div id="friends-list" class="friends-list"></div>
+          </aside>
+
+          <div class="panel-card snap-chat">
+            <div id="snap-chat-header" class="snap-chat__header">
+              <div class="snap-peer">
+                <div id="peer-avatar" class="snap-avatar">🌐</div>
+                <div>
+                  <h2 id="peer-name" class="section-title">Salon Général — Membres connectés</h2>
+                  <p id="peer-meta" class="muted-text">Tous les membres connectés peuvent envoyer et recevoir des messages ici</p>
+                </div>
+              </div>
+              <label class="ephemeral-toggle" title="Les messages disparaissent 20s après affichage">
+                <input type="checkbox" id="ephemeral-mode" checked />
+                <span>⚡ Éphémère (20s)</span>
+              </label>
+            </div>
+
+            <div id="snap-feed" class="messages-feed snap-feed" aria-live="polite">
+              <div class="snap-empty">
+                <p>Bienvenue dans le Salon Général de la Région de Bouaké. Écris un message pour tous les membres connectés !</p>
+              </div>
+            </div>
+
+            <form id="snap-form" class="composer">
+              <input
+                type="text"
+                id="snap-input"
+                class="field-input"
+                placeholder="Écrire un message à tous les membres connectés..."
+                required
+                maxlength="500"
+              />
+              <button type="submit" id="snap-send-btn" class="btn btn--primary btn--compact">
+                Envoyer
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.3 ONGLET IA SCOUTE -->
+      <section id="panel-ia" class="portal-panel is-hidden">
+        <div class="panel-card ia-wrapper">
+          <div class="chat-header ia-banner-strip">
+            <div class="logo-badge logo-badge--md">
+              <img src="1.png" alt="Logo EEUCI" class="logo-img" data-img-slot="1" />
+            </div>
+            <div>
+              <h2 class="section-title">IA Scoute — Manuel EEUCI, FIS & OMMS</h2>
+              <p class="muted-text">Base intégrée : Manuel de Formation EEUCI (Stage d'Initiation des Ressources Adultes) + accès direct aux actualités OMMS, FIS et Facebook.</p>
+            </div>
+          </div>
+
+          <div class="suggestions-bar">
+            <button type="button" class="suggestion-chip" data-question="Parle-moi de la vie de Baden-Powell et de Mafeking">Vie de Baden-Powell</button>
+            <button type="button" class="suggestion-chip" data-question="Quels sont les 3 principes fondamentaux et le but du scoutisme ?">Principes & But</button>
+            <button type="button" class="suggestion-chip" data-question="Décris l'uniforme scout et les différents saluts">Uniforme & Saluts</button>
+            <button type="button" class="suggestion-chip" data-question="Explique l'insigne et l'hymne national des EEUCI">Insigne & Hymne EEUCI</button>
+            <button type="button" class="suggestion-chip" data-question="Comment se déroule le service des couleurs ?">Service des Couleurs</button>
+            <button type="button" class="suggestion-chip" data-question="Quelles sont les 4 branches (Jaune, Verte, Orange, Rouge) ?">Les 4 Branches</button>
+            <button type="button" class="suggestion-chip" data-question="Quelle est la hiérarchie et les insignes de fonction ?">Hiérarchie & Barrettes</button>
+            <button type="button" class="suggestion-chip" data-question="Parle-moi de la Fédération Ivoirienne du Scoutisme (FIS) et de l'OMMS">FIS & OMMS</button>
+            <button type="button" class="suggestion-chip" data-question="Comment organiser un Feu de Camp réussi ?">Feu de Camp</button>
+            <button type="button" class="suggestion-chip" data-question="Actualités récentes OMMS, FIS et pages Facebook scoutes">Actualités OMMS / FIS / Facebook</button>
+          </div>
+
+          <div id="ia-feed" class="messages-feed" aria-live="polite">
+            <div class="bubble bubble--bot">
+              <span class="bubble__author">IA Scoute • Manuel EEUCI & Actualités</span>
+              <p>Fraternelle salutation ! J'ai étudié l'intégralité du <strong>Manuel de Formation — Stage d'Initiation des Ressources Adultes au Scoutisme (EEUCI)</strong> (26 chapitres : Baden-Powell, Mafeking & Brownsea, Principes et Buts, Uniforme, Ordre serré, 6 Saluts, Insigne et Hymne <em>« La Joie au Cœur »</em>, Service des Couleurs, Branches Jaune/Verte/Orange/Rouge, Cadre symbolique, Système d'équipe, Hiérarchie et barrettes, Engagements et Veillée du Routier, FIS, Feu de camp, Projet éducatif et Proposition pédagogique).</p>
+              <p>Je te donne aussi un accès direct aux <strong>actualités officielles de l'OMMS, de la Fédération Ivoirienne du Scoutisme (FIS) et de Facebook</strong> ainsi qu'une recherche web en temps réel. Pose ta question !</p>
+            </div>
+          </div>
+
+          <form id="ia-form" class="composer">
+            <input type="text" id="ia-input" class="field-input" placeholder="Pose une question sur le manuel EEUCI, la FIS, l'OMMS ou les actualités..." required maxlength="400" />
+            <button type="submit" class="btn btn--primary btn--compact">Rechercher</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4.4 ONGLET À PROPOS -->
+      <section id="panel-apropos" class="portal-panel is-hidden">
+        <div class="panel-card construction-card">
+          <div class="logo-badge logo-badge--lg">
+            <img src="1.png" alt="Logo EEUCI Région de Bouaké" class="logo-img" data-img-slot="1" />
+          </div>
+          <span class="pill-tag">Information</span>
+          <h2 class="section-title">En construction</h2>
+          <p class="muted-text">
+            Cette rubrique de la Région de Bouaké (Éclaireuses et Éclaireurs Unionistes de Côte d'Ivoire) est actuellement en cours de construction. Reviens bientôt !
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- PIED DE PAGE -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-badge logo-badge--sm">
+            <img src="1.png" alt="Logo EEUCI" class="logo-img" data-img-slot="1" />
+          </div>
+          <span>Éclaireuses et Éclaireurs Unionistes de Côte d'Ivoire — Région de Bouaké</span>
+        </div>
+        <div class="footer-links">
+          <button type="button" data-nav="accueil">Accueil</button>
+          <button type="button" data-nav="chat">Discussions</button>
+          <button type="button" data-nav="ia">IA Scoute</button>
+          <button type="button" data-nav="apropos">À propos</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURATION SUPABASE + REPLI LOCAL AUTOMATIQUE APRÈS HÉBERGEMENT
+       ========================================================================== */
+    const SUPABASE_CONFIG = {
+      url: "https://jzjegbcefekjdnkyhhnz.supabase.co",
+      anonKey: "sb_publishable_PMW80v_q2zwqBqUH4W5B3g_vh7DJOiZ"
+    };
+
+    const hasSupabaseConfig =
+      SUPABASE_CONFIG.url.startsWith("https://") &&
+      !SUPABASE_CONFIG.url.includes("COLLE_") &&
+      SUPABASE_CONFIG.anonKey.length > 20 &&
+      !SUPABASE_CONFIG.anonKey.includes("COLLE_");
+
+    let sbClient = hasSupabaseConfig && window.supabase
+      ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+      : null;
+
+    const GENERAL_ROOM_KEY = "eeuci_general_connectes";
+
+    function initRootImages() {
+      const candidatesBySlot = {
+        "1": ["1.png", "1.jpg", "1.jpeg", "1.webp"],
+        "2": ["2.png", "2.jpg", "2.jpeg", "2.webp", "1.png", "1.jpg"],
+        "3": ["3.png", "3.jpg", "3.jpeg", "3.webp", "2.png", "2.jpg"],
+        "5": ["5.png", "5.jpg", "5.jpeg", "5.webp", "2.png", "2.jpg"]
+      };
+
+      document.querySelectorAll("img[data-img-slot]").forEach((img) => {
+        const slot = img.dataset.imgSlot || "1";
+        const candidates = candidatesBySlot[slot] || ["1.png", "1.jpg"];
+        let idx = 0;
+
+        function tryNext() {
+          if (idx >= candidates.length) {
+            img.style.display = "none";
+            if (img.nextElementSibling && img.nextElementSibling.classList.contains("logo-fallback")) {
+              img.nextElementSibling.style.display = "flex";
+            }
+            return;
+          }
+          const nextSrc = candidates[idx++];
+          img.src = nextSrc;
+        }
+
+        img.addEventListener("error", tryNext);
+        img.src = candidates[idx++];
+      });
+    }
+    initRootImages();
+
+    const views = {
+      landing: document.getElementById("view-landing"),
+      register: document.getElementById("view-register"),
+      login: document.getElementById("view-login"),
+      portal: document.getElementById("view-portal"),
+    };
+
+    function showView(viewKey) {
+      Object.entries(views).forEach(([key, el]) => {
+        el.classList.toggle("is-hidden", key !== viewKey);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("btn-open-register").addEventListener("click", () => showView("register"));
+    document.getElementById("btn-open-login").addEventListener("click", () => showView("login"));
+    document.getElementById("btn-to-register").addEventListener("click", () => showView("register"));
+    document.querySelectorAll("[data-target]").forEach((btn) => {
+      btn.addEventListener("click", () => showView(btn.dataset.target));
+    });
+
+    async function hashPassword(text) {
+      const buffer = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buffer)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const USERS_KEY = "eeuci_users_v3";
+    const SNAPS_KEY = "eeuci_snaps_v3";
+    const SESSION_KEY = "eeuci_session_v3";
+    const ONLINE_TTL_MS = 20000;
+
+    let cachedUsers = JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+    let cachedMessages = [];
+    let supabaseReachable = Boolean(sbClient);
+
+    const realtimeChannel = "BroadcastChannel" in window ? new BroadcastChannel("eeuci_bouake_realtime") : null;
+
+    function broadcastSync(type, payload = {}) {
+      if (realtimeChannel) {
+        realtimeChannel.postMessage({ type, payload, at: Date.now() });
+      }
+    }
+
+    function normalizeUserRow(row) {
+      return {
+        id: row.id || `${String(row.nom || "").trim().toLowerCase()}__${String(row.prenoms || "").trim().toLowerCase()}`,
+        nom: row.nom || "",
+        prenoms: row.prenoms || "",
+        district: row.district || "District de Bouaké",
+        groupe: row.groupe || "",
+        fonction: row.fonction || "",
+        passwordHash: row.passwordHash || row.password_hash || "",
+        online: Boolean(row.online),
+        lastSeen: Number(row.lastSeen ?? row.last_seen ?? 0),
+      };
+    }
+
+    function normalizeMessageRow(m) {
+      return {
+        id: m.id ?? `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        conv_key: m.conv_key || m.convKey || getConvKey(m.sender_id || m.from || "", m.receiver_id || m.to || ""),
+        from: m.sender_id ?? m.from ?? "",
+        fromName: m.sender_name ?? m.fromName ?? "",
+        to: m.receiver_id ?? m.to ?? "",
+        text: m.text ?? "",
+        ephemeral: Boolean(m.ephemeral),
+        expiresAt: (m.expires_at ?? m.expiresAt) ? Number(m.expires_at ?? m.expiresAt) : null,
+        read: Boolean(m.read),
+        time: m.time_label ?? m.time ?? "",
+      };
+    }
+
+    function userId(u) {
+      return u.id || `${String(u.nom || "").trim().toLowerCase()}__${String(u.prenoms || "").trim().toLowerCase()}`;
+    }
+
+    function isUserOnline(u) {
+      if (currentUser && userId(u) === userId(currentUser)) return true;
+      return Boolean(u.online && u.lastSeen && Date.now() - Number(u.lastSeen) < ONLINE_TTL_MS);
+    }
+
+    function getUsers() {
+      return cachedUsers;
+    }
+
+    function saveLocalUsers(list) {
+      cachedUsers = list.map(normalizeUserRow);
+      localStorage.setItem(USERS_KEY, JSON.stringify(cachedUsers));
+      broadcastSync("users_updated");
+    }
+
+    async function fetchRemoteUsers() {
+      if (!sbClient || !supabaseReachable) return;
+      try {
+        const { data, error } = await sbClient.from("eeuci_users").select("*");
+        if (error) {
+          supabaseReachable = false;
+          return;
+        }
+        if (Array.isArray(data)) {
+          const localMap = new Map(cachedUsers.map((u) => [userId(u), u]));
+          const merged = data.map((row) => {
+            const norm = normalizeUserRow(row);
+            const local = localMap.get(userId(norm));
+            if (local && Number(local.lastSeen || 0) > Number(norm.lastSeen || 0)) {
+              return { ...norm, online: local.online, lastSeen: local.lastSeen };
+            }
+            return norm;
+          });
+          if (currentUser && !merged.some((u) => userId(u) === userId(currentUser))) {
+            merged.push(normalizeUserRow(currentUser));
+          }
+          cachedUsers = merged;
+          localStorage.setItem(USERS_KEY, JSON.stringify(cachedUsers));
+        }
+      } catch {
+        supabaseReachable = false;
+      }
+    }
+
+    async function fetchRemoteMessages() {
+      if (!sbClient || !supabaseReachable) return;
+      try {
+        const now = Date.now();
+        const { data, error } = await sbClient
+          .from("eeuci_messages")
+          .select("*")
+          .order("id", { ascending: true });
+        if (error) {
+          supabaseReachable = false;
+          return;
+        }
+        if (Array.isArray(data)) {
+          cachedMessages = data
+            .map(normalizeMessageRow)
+            .filter((m) => !m.expiresAt || m.expiresAt > now);
+        }
+      } catch {
+        supabaseReachable = false;
+      }
+    }
+
+    const regForm = document.getElementById("register-form");
+    const regMsg = document.getElementById("register-msg");
+
+    regForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      regMsg.classList.remove("is-ok");
+
+      const nom = document.getElementById("reg-nom").value.trim();
+      const prenoms = document.getElementById("reg-prenoms").value.trim();
+      const district = document.getElementById("reg-district").value;
+      const groupe = document.getElementById("reg-groupe").value.trim();
+      const fonction = document.getElementById("reg-fonction").value.trim();
+      const pass = document.getElementById("reg-pass").value;
+      const confirm = document.getElementById("reg-pass-confirm").value;
+
+      if (!nom || !prenoms || !groupe || !fonction || !pass) {
+        regMsg.textContent = "Merci de remplir tous les champs obligatoires (*).";
+        return;
+      }
+      if (pass.length < 4) {
+        regMsg.textContent = "Le mot de passe doit contenir au moins 4 caractères.";
+        return;
+      }
+      if (pass !== confirm) {
+        regMsg.textContent = "Les deux mots de passe ne correspondent pas.";
+        return;
+      }
+
+      if (sbClient && supabaseReachable) {
+        await fetchRemoteUsers();
+      }
+
+      const newId = `${nom.toLowerCase()}__${prenoms.toLowerCase()}`;
+      const users = getUsers();
+      if (users.some((u) => userId(u) === newId)) {
+        regMsg.textContent = "Un compte existe déjà avec ce nom et ces prénoms.";
+        return;
+      }
+
+      const passwordHash = await hashPassword(pass);
+      const userRecord = normalizeUserRow({
+        id: newId,
+        nom,
+        prenoms,
+        district,
+        groupe,
+        fonction,
+        password_hash: passwordHash,
+        online: false,
+        last_seen: 0,
+      });
+
+      if (sbClient && supabaseReachable) {
+        const { error } = await sbClient.from("eeuci_users").insert({
+          id: userRecord.id,
+          nom: userRecord.nom,
+          prenoms: userRecord.prenoms,
+          district: userRecord.district,
+          groupe: userRecord.groupe,
+          fonction: userRecord.fonction,
+          password_hash: userRecord.passwordHash,
+          online: false,
+          last_seen: 0,
+        });
+        if (!error) {
+          await fetchRemoteUsers();
+        } else {
+          supabaseReachable = false;
+          saveLocalUsers([...users, userRecord]);
+        }
+      } else {
+        saveLocalUsers([...users, userRecord]);
+      }
+
+      regMsg.classList.add("is-ok");
+      regMsg.textContent = "Compte créé avec succès ! Redirection vers la connexion...";
+      regForm.reset();
+
+      setTimeout(() => {
+        regMsg.textContent = "";
+        document.getElementById("login-nom").value = nom;
+        showView("login");
+      }, 900);
+    });
+
+    let currentUser = null;
+    let selectedPeerId = GENERAL_ROOM_KEY;
+    let filterMode = "online";
+    let heartbeatTimer = null;
+    let supabaseSubscription = null;
+
+    const loginForm = document.getElementById("login-form");
+    const loginMsg = document.getElementById("login-msg");
+
+    async function updateHeartbeat(isOnline) {
+      if (!currentUser) return;
+      const uid = userId(currentUser);
+      const now = isOnline ? Date.now() : 0;
+
+      cachedUsers = cachedUsers.map((u) =>
+        userId(u) === uid ? { ...u, online: isOnline, lastSeen: now } : u
+      );
+      localStorage.setItem(USERS_KEY, JSON.stringify(cachedUsers));
+
+      if (sbClient && supabaseReachable) {
+        try {
+          const { error } = await sbClient
+            .from("eeuci_users")
+            .update({ online: isOnline, last_seen: now })
+            .eq("id", uid);
+          if (error) supabaseReachable = false;
+        } catch {
+          supabaseReachable = false;
+        }
+      }
+      broadcastSync("presence_updated");
+    }
+
+    function startHeartbeat() {
+      stopHeartbeat();
+      updateHeartbeat(true);
+      heartbeatTimer = setInterval(() => {
+        if (currentUser) updateHeartbeat(true);
+      }, 5000);
+    }
+
+    function stopHeartbeat() {
+      if (heartbeatTimer) {
+        clearInterval(heartbeatTimer);
+        heartbeatTimer = null;
+      }
+    }
+
+    function subscribeSupabaseRealtime() {
+      if (!sbClient || !supabaseReachable || supabaseSubscription) return;
+      try {
+        supabaseSubscription = sbClient
+          .channel("eeuci_bouake_live_channel")
+          .on("postgres_changes", { event: "*", schema: "public", table: "eeuci_users" }, async () => {
+            await fetchRemoteUsers();
+            refreshChatUI();
+          })
+          .on("postgres_changes", { event: "*", schema: "public", table: "eeuci_messages" }, async () => {
+            await fetchRemoteMessages();
+            refreshChatUI();
+          })
+          .subscribe();
+      } catch {
+        supabaseReachable = false;
+      }
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nom = document.getElementById("login-nom").value.trim();
+      const pass = document.getElementById("login-pass").value;
+
+      if (!nom || !pass) {
+        loginMsg.textContent = "Entre ton nom et ton mot de passe personnel.";
+        return;
+      }
+
+      if (sbClient && supabaseReachable) {
+        await fetchRemoteUsers();
+      }
+
+      const hash = await hashPassword(pass);
+      const user = getUsers().find(
+        (u) => u.nom.toLowerCase() === nom.toLowerCase() && u.passwordHash === hash
+      );
+
+      if (!user) {
+        loginMsg.textContent = "Nom ou mot de passe incorrect.";
+        return;
+      }
+
+      loginMsg.textContent = "";
+      loginForm.reset();
+      await enterPortal(user);
+    });
+
+    async function enterPortal(user) {
+      currentUser = normalizeUserRow(user);
+      if (!cachedUsers.some((u) => userId(u) === userId(currentUser))) {
+        cachedUsers.push(currentUser);
+        localStorage.setItem(USERS_KEY, JSON.stringify(cachedUsers));
+      }
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+      document.getElementById("user-greeting").textContent = `Fraternelle salutation, ${currentUser.prenoms} ${currentUser.nom}`;
+      document.getElementById("user-details").textContent = `${currentUser.fonction} • ${currentUser.groupe} (${currentUser.district})`;
+
+      if (sbClient && supabaseReachable) {
+        await Promise.all([fetchRemoteUsers(), fetchRemoteMessages()]);
+        subscribeSupabaseRealtime();
+      }
+
+      startHeartbeat();
+      refreshChatUI();
+      showView("portal");
+    }
+
+    document.getElementById("btn-logout").addEventListener("click", async () => {
+      await updateHeartbeat(false);
+      stopHeartbeat();
+      currentUser = null;
+      selectedPeerId = GENERAL_ROOM_KEY;
+      sessionStorage.removeItem(SESSION_KEY);
+      showView("landing");
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (currentUser) updateHeartbeat(false);
+    });
+
+    const savedSession = sessionStorage.getItem(SESSION_KEY);
+    if (savedSession) {
+      try {
+        enterPortal(JSON.parse(savedSession));
+      } catch {
+        sessionStorage.removeItem(SESSION_KEY);
+      }
+    } else if (sbClient && supabaseReachable) {
+      fetchRemoteUsers();
+    }
+
+    function switchPanel(panelKey) {
+      document.querySelectorAll(".portal-panel").forEach((panel) => {
+        panel.classList.toggle("is-hidden", panel.id !== `panel-${panelKey}`);
+      });
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.nav === panelKey);
+      });
+      if (panelKey === "chat") {
+        refreshChatUI();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-nav]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchPanel(el.dataset.nav);
+      });
+    });
+
+    document.getElementById("theme-switch").addEventListener("click", () => {
+      document.body.classList.toggle("dark-theme");
+    });
+
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
+    }
+
+    /* ==========================================================================
+       MESSAGERIE TEMPS RÉEL (SALON GÉNÉRAL + DISCUSSIONS PRIVÉES)
+       ========================================================================== */
+    const friendsListEl = document.getElementById("friends-list");
+    const snapFeedEl = document.getElementById("snap-feed");
+    const snapInputEl = document.getElementById("snap-input");
+    const snapSendBtn = document.getElementById("snap-send-btn");
+    const filterOnlineBtn = document.getElementById("filter-online-btn");
+    const filterAllBtn = document.getElementById("filter-all-btn");
+    const roomGeneralBtn = document.getElementById("room-general-btn");
+    const navUnreadBadge = document.getElementById("nav-unread-badge");
+
+    filterOnlineBtn.addEventListener("click", () => {
+      filterMode = "online";
+      filterOnlineBtn.classList.add("is-active");
+      filterAllBtn.classList.remove("is-active");
+      renderFriendsList();
+    });
+
+    filterAllBtn.addEventListener("click", () => {
+      filterMode = "all";
+      filterAllBtn.classList.add("is-active");
+      filterOnlineBtn.classList.remove("is-active");
+      renderFriendsList();
+    });
+
+    roomGeneralBtn.addEventListener("click", () => {
+      openGeneralRoom();
+    });
+
+    function getConvKey(uid1, uid2) {
+      if (uid1 === GENERAL_ROOM_KEY || uid2 === GENERAL_ROOM_KEY) return GENERAL_ROOM_KEY;
+      return [uid1, uid2].sort().join(":::");
+    }
+
+    function getLocalSnapsMap() {
+      const all = JSON.parse(localStorage.getItem(SNAPS_KEY) || "{}");
+      const now = Date.now();
+      let changed = false;
+
+      Object.keys(all).forEach((key) => {
+        const list = Array.isArray(all[key]) ? all[key] : [];
+        const valid = list.map(normalizeMessageRow).filter((m) => !m.expiresAt || m.expiresAt > now);
+        if (valid.length !== list.length) {
+          all[key] = valid;
+          changed = true;
+        } else {
+          all[key] = valid;
+        }
+      });
+
+      if (changed) localStorage.setItem(SNAPS_KEY, JSON.stringify(all));
+      return all;
+    }
+
+    function getAllSnaps() {
+      const now = Date.now();
+      const localMap = getLocalSnapsMap();
+
+      if (sbClient && supabaseReachable && cachedMessages.length > 0) {
+        const grouped = {};
+        cachedMessages.forEach((m) => {
+          if (m.expiresAt && m.expiresAt <= now) return;
+          const key = m.conv_key || getConvKey(m.from, m.to);
+          if (!grouped[key]) grouped[key] = [];
+          grouped[key].push(m);
+        });
+        Object.keys(localMap).forEach((key) => {
+          if (!grouped[key] || grouped[key].length === 0) {
+            grouped[key] = localMap[key];
+          }
+        });
+        return grouped;
+      }
+
+      return localMap;
+    }
+
+    function saveAllSnaps(data) {
+      localStorage.setItem(SNAPS_KEY, JSON.stringify(data));
+      broadcastSync("messages_updated");
+    }
+
+    async function markConversationAsRead(peerUid) {
+      if (!currentUser) return;
+      const myUid = userId(currentUser);
+      const key = getConvKey(myUid, peerUid);
+
+      const all = getLocalSnapsMap();
+      if (all[key]) {
+        let localChanged = false;
+        all[key] = all[key].map((m) => {
+          if (m.from !== myUid && !m.read) {
+            localChanged = true;
+            return { ...m, read: true };
+          }
+          return m;
+        });
+        if (localChanged) localStorage.setItem(SNAPS_KEY, JSON.stringify(all));
+      }
+
+      if (sbClient && supabaseReachable) {
+        const unreadIds = cachedMessages
+          .filter((m) => m.conv_key === key && m.from !== myUid && !m.read && typeof m.id !== "string")
+          .map((m) => m.id);
+        if (unreadIds.length > 0) {
+          cachedMessages = cachedMessages.map((m) =>
+            unreadIds.includes(m.id) ? { ...m, read: true } : m
+          );
+          try {
+            await sbClient.from("eeuci_messages").update({ read: true }).in("id", unreadIds);
+          } catch {
+            // ignore
+          }
+        }
+      }
+    }
+
+    function getUnreadCounts() {
+      if (!currentUser) return { total: 0, general: 0, byUser: {} };
+      const myUid = userId(currentUser);
+      const all = getAllSnaps();
+      const byUser = {};
+      let general = 0;
+      let total = 0;
+
+      Object.entries(all).forEach(([key, msgs]) => {
+        msgs.forEach((m) => {
+          if (m.from !== myUid && !m.read) {
+            if (key === GENERAL_ROOM_KEY) {
+              general++;
+            } else if (m.to === myUid) {
+              byUser[m.from] = (byUser[m.from] || 0) + 1;
+            }
+            total++;
+          }
+        });
+      });
+
+      return { total, general, byUser };
+    }
+
+    function updateUnreadBadge() {
+      const { total, general } = getUnreadCounts();
+      if (total > 0) {
+        navUnreadBadge.textContent = String(total);
+        navUnreadBadge.classList.remove("is-hidden");
+      } else {
+        navUnreadBadge.classList.add("is-hidden");
+      }
+
+      const generalPill = document.getElementById("general-unread-pill");
+      if (generalPill) {
+        if (general > 0) {
+          generalPill.textContent = String(general);
+          generalPill.classList.remove("is-hidden");
+        } else {
+          generalPill.classList.add("is-hidden");
+        }
+      }
+    }
+
+    function getSenderDisplayName(uid, fallbackName) {
+      if (fallbackName) return fallbackName;
+      if (currentUser && uid === userId(currentUser)) {
+        return `${currentUser.prenoms} ${currentUser.nom}`.trim();
+      }
+      const found = getUsers().find((u) => userId(u) === uid);
+      if (found) return `${found.prenoms} ${found.nom}`.trim();
+      return uid || "Membre";
+    }
+
+    function renderFriendsList() {
+      if (!currentUser) return;
+      const myUid = userId(currentUser);
+      const allOthers = getUsers().filter((u) => userId(u) !== myUid);
+      const onlineOthers = allOthers.filter((u) => isUserOnline(u));
+      const connectedTotal = onlineOthers.length + 1;
+      const { byUser } = getUnreadCounts();
+
+      document.getElementById("online-count").textContent = `${connectedTotal} connecté${connectedTotal > 1 ? "s" : ""}`;
+      document.getElementById("general-room-sub").textContent = `${connectedTotal} membre${connectedTotal > 1 ? "s" : ""} connecté${connectedTotal > 1 ? "s" : ""} • Salon commun`;
+      roomGeneralBtn.classList.toggle("is-selected", selectedPeerId === GENERAL_ROOM_KEY);
+
+      const displayedUsers = filterMode === "online" ? onlineOthers : allOthers;
+
+      if (displayedUsers.length === 0) {
+        friendsListEl.innerHTML =
+          filterMode === "online"
+            ? `<p class="muted-text">Tu es actuellement connecté dans le <strong>Salon Général</strong>. Tu peux y envoyer des messages tout de suite, ou cliquer sur <strong>Tous les inscrits</strong> pour un message privé.</p>`
+            : `<p class="muted-text">Aucun autre membre inscrit pour le moment.</p>`;
+        return;
+      }
+
+      displayedUsers.sort((a, b) => Number(isUserOnline(b)) - Number(isUserOnline(a)));
+
+      friendsListEl.innerHTML = displayedUsers
+        .map((u) => {
+          const uid = userId(u);
+          const online = isUserOnline(u);
+          const isSelected = selectedPeerId === uid;
+          const unread = byUser[uid] || 0;
+          const initials = `${(u.prenoms || "?")[0] || ""}${(u.nom || "?")[0] || ""}`.toUpperCase();
+
+          return `
+            <button type="button" class="friend-item ${isSelected ? "is-selected" : ""}" data-uid="${escapeHTML(uid)}">
+              <div class="snap-avatar snap-avatar--sm">
+                ${escapeHTML(initials)}
+                <span class="presence-dot ${online ? "is-online" : ""}"></span>
+              </div>
+              <div class="friend-item__info">
+                <strong>${escapeHTML(u.prenoms)} ${escapeHTML(u.nom)}</strong>
+                <span>${online ? "● En ligne" : "○ Hors ligne"} • ${escapeHTML(u.groupe)}</span>
+              </div>
+              ${unread > 0 ? `<span class="unread-pill">${unread}</span>` : `<span class="snap-arrow">💬</span>`}
+            </button>
+          `;
+        })
+        .join("");
+
+      friendsListEl.querySelectorAll(".friend-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openSnapConversation(btn.dataset.uid);
+        });
+      });
+    }
+
+    function updateSelectedPeerHeader() {
+      if (!selectedPeerId || selectedPeerId === GENERAL_ROOM_KEY) {
+        const allOthers = currentUser ? getUsers().filter((u) => userId(u) !== userId(currentUser)) : [];
+        const connectedTotal = (currentUser ? 1 : 0) + allOthers.filter((u) => isUserOnline(u)).length;
+        document.getElementById("peer-avatar").textContent = "🌐";
+        document.getElementById("peer-name").textContent = "Salon Général — Membres connectés";
+        document.getElementById("peer-meta").textContent = `● ${connectedTotal} membre${connectedTotal > 1 ? "s" : ""} connecté${connectedTotal > 1 ? "s" : ""} • Tout le monde reçoit les messages`;
+        snapInputEl.placeholder = "Écrire un message à tous les membres connectés...";
+        return;
+      }
+
+      const peer = getUsers().find((u) => userId(u) === selectedPeerId);
+      if (!peer) return;
+
+      const online = isUserOnline(peer);
+      const initials = `${(peer.prenoms || "?")[0] || ""}${(peer.nom || "?")[0] || ""}`.toUpperCase();
+      document.getElementById("peer-avatar").textContent = initials;
+      document.getElementById("peer-name").textContent = `${peer.prenoms} ${peer.nom}`;
+      document.getElementById("peer-meta").textContent = `${online ? "● Connecté maintenant" : "○ Hors ligne"} • ${peer.fonction} (${peer.groupe}, ${peer.district})`;
+      snapInputEl.placeholder = `Écrire un message privé à ${peer.prenoms}...`;
+    }
+
+    function openGeneralRoom() {
+      selectedPeerId = GENERAL_ROOM_KEY;
+      markConversationAsRead(GENERAL_ROOM_KEY);
+      updateSelectedPeerHeader();
+      snapInputEl.disabled = false;
+      snapSendBtn.disabled = false;
+      snapInputEl.focus();
+      renderFriendsList();
+      renderSnapMessages();
+      updateUnreadBadge();
+    }
+
+    function openSnapConversation(peerUid) {
+      if (peerUid === GENERAL_ROOM_KEY) {
+        openGeneralRoom();
+        return;
+      }
+      const peer = getUsers().find((u) => userId(u) === peerUid);
+      if (!peer) return;
+
+      selectedPeerId = peerUid;
+      markConversationAsRead(peerUid);
+      updateSelectedPeerHeader();
+
+      snapInputEl.disabled = false;
+      snapSendBtn.disabled = false;
+      snapInputEl.focus();
+
+      renderFriendsList();
+      renderSnapMessages();
+      updateUnreadBadge();
+    }
+
+    function renderSnapMessages() {
+      if (!currentUser) return;
+      const targetId = selectedPeerId || GENERAL_ROOM_KEY;
+      const isGeneral = targetId === GENERAL_ROOM_KEY;
+      const peer = !isGeneral ? getUsers().find((u) => userId(u) === targetId) : null;
+
+      const chatPanelVisible = !document.getElementById("panel-chat").classList.contains("is-hidden");
+      if (chatPanelVisible) {
+        markConversationAsRead(targetId);
+      }
+
+      const myUid = userId(currentUser);
+      const key = getConvKey(myUid, targetId);
+      const all = getAllSnaps();
+      const msgs = all[key] || [];
+
+      if (msgs.length === 0) {
+        snapFeedEl.innerHTML = isGeneral
+          ? `<div class="snap-empty"><p>Salon Général ouvert pour tous les membres connectés.<br/>Écris le premier message !</p></div>`
+          : `<div class="snap-empty"><p>Conversation privée avec <strong>${escapeHTML(peer ? `${peer.prenoms} ${peer.nom}` : targetId)}</strong>.<br/>Écris ton premier message ci-dessous !</p></div>`;
+        return;
+      }
+
+      snapFeedEl.innerHTML = msgs
+        .map((m) => {
+          const isMe = m.from === myUid;
+          const remaining = m.expiresAt ? Math.max(1, Math.ceil((m.expiresAt - Date.now()) / 1000)) : null;
+          const tag = m.ephemeral ? `⚡ ${remaining}s` : "📌 Conservé";
+          const authorLabel = isMe
+            ? "MOI"
+            : escapeHTML(getSenderDisplayName(m.from, m.fromName)).toUpperCase();
+          return `
+            <div class="snap-row ${isMe ? "snap-row--me" : "snap-row--peer"}">
+              <span class="snap-tag">${authorLabel} • ${tag} • ${escapeHTML(m.time)}</span>
+              <div class="snap-msg ${isMe ? "snap-msg--me" : "snap-msg--peer"}">${escapeHTML(m.text)}</div>
+            </div>
+          `;
+        })
+        .join("");
+      snapFeedEl.scrollTop = snapFeedEl.scrollHeight;
+    }
+
+    function refreshChatUI() {
+      if (!currentUser) return;
+      updateUnreadBadge();
+      renderFriendsList();
+      updateSelectedPeerHeader();
+      renderSnapMessages();
+    }
+
+    document.getElementById("snap-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const targetId = selectedPeerId || GENERAL_ROOM_KEY;
+      const text = snapInputEl.value.trim();
+      if (!text) return;
+
+      const myUid = userId(currentUser);
+      const myName = `${currentUser.prenoms} ${currentUser.nom}`.trim();
+      const isEphemeral = document.getElementById("ephemeral-mode").checked;
+      const key = getConvKey(myUid, targetId);
+      const expiresAt = isEphemeral ? Date.now() + 20000 : null;
+      const timeLabel = new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+
+      snapInputEl.value = "";
+      snapSendBtn.disabled = true;
+
+      const newMsg = normalizeMessageRow({
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        conv_key: key,
+        sender_id: myUid,
+        sender_name: myName,
+        receiver_id: targetId,
+        text,
+        ephemeral: isEphemeral,
+        expires_at: expiresAt,
+        read: false,
+        time_label: timeLabel,
+      });
+
+      const localAll = getLocalSnapsMap();
+      if (!localAll[key]) localAll[key] = [];
+      localAll[key].push(newMsg);
+      saveAllSnaps(localAll);
+
+      if (sbClient && supabaseReachable) {
+        try {
+          const payload = {
+            conv_key: key,
+            sender_id: myUid,
+            receiver_id: targetId,
+            text,
+            ephemeral: isEphemeral,
+            expires_at: expiresAt,
+            read: false,
+            time_label: timeLabel,
+          };
+          const { error } = await sbClient.from("eeuci_messages").insert(payload);
+          if (!error) {
+            await fetchRemoteMessages();
+          } else {
+            cachedMessages.push(newMsg);
+          }
+        } catch {
+          cachedMessages.push(newMsg);
+        }
+      }
+
+      snapSendBtn.disabled = false;
+      renderSnapMessages();
+      snapInputEl.focus();
+    });
+
+    if (realtimeChannel) {
+      realtimeChannel.addEventListener("message", () => {
+        refreshChatUI();
+      });
+    }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === USERS_KEY || e.key === SNAPS_KEY) {
+        if (e.key === USERS_KEY) {
+          cachedUsers = JSON.parse(localStorage.getItem(USERS_KEY) || "[]").map(normalizeUserRow);
+        }
+        refreshChatUI();
+      }
+    });
+
+    setInterval(async () => {
+      if (!currentUser) return;
+      if (sbClient && supabaseReachable) {
+        await Promise.all([fetchRemoteUsers(), fetchRemoteMessages()]);
+      }
+      refreshChatUI();
+    }, 2500);
+
+    /* ==========================================================================
+       BASE DE CONNAISSANCES IA SCOUTE
+       ========================================================================== */
+    const MANUEL_EEUCI_KB = [
+      {
+        id: "fondateur",
+        title: "I. La Vie du Fondateur — Lord Robert Stephenson Smyth Baden-Powell",
+        keywords: ["baden", "powell", "bp", "fondateur", "impeesa", "olave", "gilwell", "nyeri", "paxtu", "dinizulu", "charterhouse", "1857", "1941", "dernier message"],
+        content: `
+          <p><strong>Robert Stephenson Smyth Baden-Powell (B.P.)</strong> est né le <strong>22 février 1857</strong> à Londres et décédé le <strong>8 janvier 1941</strong> à Nyeri (Kenya), où il repose dans sa maison <em>« PAXTU »</em> (« à toi la paix »). Fils du Révérend Professeur Baden Powell (professeur de géométrie à Oxford) et d'Henriette Grace Smyth, il grandit dans une famille de 14 enfants.</p>
+          <ul>
+            <li><strong>Enfance :</strong> Élève boursier à Charterhouse (1870), ambidextre, passionné par la nature, l'observation, le théâtre et l'exploration avec ses frères.</li>
+            <li><strong>Carrière militaire :</strong> Entré à l'école militaire en 1876 (2<sup>e</sup> en cavalerie, 4<sup>e</sup> en infanterie), il sert en Afghanistan, en Inde (13<sup>e</sup> Hussards, 5<sup>e</sup> Dragon) et en Afrique du Sud. Les Matabélés le surnomment <strong>IMPEESA</strong> (« le loup qui ne dort jamais »). En 1895, il rapporte le collier de Dinizulu dont les bûchettes inspireront le <em>Badge de Bois</em>.</li>
+            <li><strong>Chef Scout du Monde :</strong> En 1912, il épouse Olave St-Clair Soames (3 enfants : Arthur Robert Peter, Heather Grace, Betty St. Clair). En 1920, il est proclamé <strong>Chef Scout du Monde</strong> et anobli Lord Baden-Powell of Gilwell.</li>
+            <li><strong>Dernier message :</strong> <em>« Essayez de quitter la terre en la laissant un peu meilleure que vous ne l'avez trouvée... Soyez toujours prêts à vivre heureux et à mourir heureux. »</em></li>
+          </ul>
+        `
+      },
+      {
+        id: "historique",
+        title: "II. Historique du Mouvement Scout (Mafeking & Île de Brownsea)",
+        keywords: ["historique", "histoire", "mafeking", "boers", "brownsea", "1907", "scouting for boys", "aids to scouting", "cadets", "goodyear", "eclaireurs"],
+        content: `
+          <ul>
+            <li><strong>Le Siège de Mafeking (11 octobre 1899 – 17 mai 1900, 217 jours) :</strong> Assiégé par les Boers en Afrique du Sud, B.P. organise avec Lord Cecil un corps de jeunes cadets commandé par le jeune Goodyear. À bicyclette, ils portent le courrier et observent les lignes ennemies : B.P. découvre que l'on peut confier de grandes responsabilités aux jeunes.</li>
+            <li><strong>Le Camp expérimental de Brownsea (1<sup>er</sup> au 9 août 1907) :</strong> Avec William Frederick de Bois MacLaren, B.P. réunit une vingtaine de garçons de toutes classes sociales sur l'île de Brownsea (Angleterre). Il expérimente la vie en patrouilles, les jeux, l'observation, le secourisme, la cuisine, la Bonne Action quotidienne et rédige la Loi Scoute en 10 articles.</li>
+            <li><strong>Diffusion :</strong> Publication de <em>« Scouting for Boys »</em> (<em>Éclaireurs</em>) en 1908 (vendu à plus d'un million d'exemplaires), puis arrivée du scoutisme en Afrique.</li>
+          </ul>
+        `
+      },
+      {
+        id: "principes",
+        title: "III. Les Principes Fondamentaux du Scoutisme",
+        keywords: ["principe", "principes", "fondamentaux", "devoir", "dieu", "autrui", "soi-meme", "soi", "valeurs"],
+        content: `
+          <p>Les <strong>trois (03) Principes Fondamentaux</strong> du scoutisme s'énoncent en termes de devoirs et constituent, avec la Loi et la Promesse, le socle du Mouvement :</p>
+          <ol>
+            <li><strong>Le Devoir envers Dieu :</strong> Adhérer à des principes spirituels, être fidèle à la religion qui les exprime et respecter les croyances des autres communautés.</li>
+            <li><strong>Le Devoir envers Autrui :</strong> Servir les autres gratuitement, être loyal envers son pays, promouvoir la paix, la compréhension, la dignité humaine et la sauvegarde de la nature.</li>
+            <li><strong>Le Devoir envers Soi-même :</strong> Assumer la responsabilité de son propre développement physique, intellectuel, affectif, social et spirituel.</li>
+          </ol>
+        `
+      },
+      {
+        id: "but",
+        title: "IV. La Mission et le But du Scoutisme (5 domaines)",
+        keywords: ["but", "mission", "education", "non formelle", "spirituelle", "caractere", "physique", "habilete", "manuelle", "service", "prochain", "ba", "bonne action"],
+        content: `
+          <p><strong>Mission (OMMS) :</strong> Contribuer à l'éducation des jeunes, en partant des valeurs de la Promesse et de la Loi scoutes, pour participer à la construction d'un monde meilleur peuplé de personnes épanouies.</p>
+          <p><strong>Le But du Scoutisme</strong> complète l'éducation familiale et scolaire à travers <strong>cinq (05) domaines de développement</strong> :</p>
+          <ol>
+            <li><strong>La Formation Spirituelle :</strong> Découverte personnelle de Dieu, prière, vie religieuse adaptée à chaque âge.</li>
+            <li><strong>La Formation du Caractère :</strong> Affirmation de soi, confiance, jugement personnel et prise de responsabilités.</li>
+            <li><strong>La Formation Physique :</strong> Santé, vie au grand air, hygiène, marche et sports modérés.</li>
+            <li><strong>L'Habileté Manuelle :</strong> Techniques de camp, travail du bois/métaux, petits métiers et préparation à la vie active.</li>
+            <li><strong>Le Service du Prochain :</strong> Bonne Action (B.A.) quotidienne, volontariat et développement communautaire.</li>
+          </ol>
+        `
+      },
+      {
+        id: "uniforme",
+        title: "V. L'Uniforme Scout et sa symbolique",
+        keywords: ["uniforme", "tenue", "chapeau", "beret", "foulard", "bague", "tete de turc", "chemise", "ceinture", "culotte", "pantalon", "bas", "chaussures", "poignard", "baton", "corde", "sac"],
+        content: `
+          <p>Symbole d'unité et de fraternité, l'uniforme scout comprend :</p>
+          <ul>
+            <li><strong>Chapeau à 4 bosses :</strong> Bord plat et raide, bosse en avant, boucle du lacet à gauche.</li>
+            <li><strong>Béret noir :</strong> Macaron à gauche ; le noir rappelle que le scout n'a pas peur de l'obscurité.</li>
+            <li><strong>Foulard triangulaire & Bague (« tête de turc ») :</strong> Pointe dans le dos ; au réveil le scout noue son foulard et ne met sa bague qu'après sa B.A. quotidienne.</li>
+            <li><strong>Chemise :</strong> Pattes d'épaule, 2 poches à rabats, col ouvert (dernier bouton dégrafé), manches relevées au-dessus du coude en campagne (« prêt à agir »).</li>
+            <li><strong>Ceinture en cuir :</strong> 2 anneaux ; son tour complet rappelle que le scout ne fait rien à moitié, la boucle ronde signifie « Toujours Prêt ».</li>
+            <li><strong>Culotte / Pantalon, Bas & Chaussures :</strong> Culotte au-dessus du genou avec bas à revers en campagne ; pantalon avec chaussettes en ville. Le nœud des lacets symbolise le lien fraternel mondial.</li>
+            <li><strong>Équipement de campagne :</strong> Poignard, bâton de marche gradué (arrivant à hauteur du nez, 3<sup>e</sup> pied du scout), corde et sac à dos.</li>
+          </ul>
+        `
+      },
+      {
+        id: "ordres",
+        title: "VI. Un Ordre — Le Repos et le Prêt — Se Présenter",
+        keywords: ["ordre", "repos", "pret", "a l'aise", "presenter", "se presenter", "pied ferme", "ordre serre"],
+        content: `
+          <ul>
+            <li><strong>Un Ordre :</strong> Commandement donné par un supérieur hiérarchique, exécuté sans hésitation ni murmure tant qu'il respecte la Loi et les principes scouts (réclamation possible uniquement après exécution).</li>
+            <li><strong>Le Repos :</strong> Détacher la jambe gauche sur le côté (pied droit fixe), croiser les mains derrière le dos (main droite saisissant le poignet gauche), tête droite.</li>
+            <li><strong>Le Prêt :</strong> Immobilité absolue ; ramener vivement le talon gauche contre le talon droit en formant un angle de 30° (V), corps droit, bras tendus, doigts serrés le long des coutures extérieures.</li>
+            <li><strong>Se Présenter :</strong> Se mettre au « Prêt », saluer correctement et énoncer à haute voix : <em>Nom et Prénoms, Fonction, Unité, Groupe, Association</em>.</li>
+          </ul>
+        `
+      },
+      {
+        id: "saluts",
+        title: "VII. Les Différents Saluts Scouts (6 saluts)",
+        keywords: ["salut", "saluts", "main gauche", "ashanti", "demi-salut", "beret", "haie d'honneur", "brandi", "baton", "staff", "fanion", "batonnier"],
+        content: `
+          <p>Le salut s'effectue à <strong>06 pas</strong> et la poignée de main à <strong>03 pas</strong>. On distingue <strong>06 saluts scouts</strong> :</p>
+          <ol>
+            <li><strong>Le Salut de la main gauche (Salut Simple) :</strong> D'origine africaine (peuple Ashanti), main la plus proche du cœur ; le croisement des auriculaires est d'origine française.</li>
+            <li><strong>Le Salut au Prêt :</strong> Pour ceux qui n'ont pas encore prononcé leur Promesse.</li>
+            <li><strong>Le Demi-salut (Salut des Promettants) :</strong> Main droite à hauteur de l'épaule ; les 3 doigts dressés rappellent Dieu/Pays, le Service et la Loi ; le pouce sur l'auriculaire signifie que le plus fort protège le plus faible.</li>
+            <li><strong>Le Salut au Béret (Salut Coiffé) :</strong> Main droite en salut portée sur le rebord droit de la coiffure, paume vers l'avant.</li>
+            <li><strong>La Haie d'Honneur (Salut Brandi) :</strong> Main droite tendue au-dessus de l'épaule lors des grandes cérémonies.</li>
+            <li><strong>Le Salut au Bâton :</strong> Comprend le <em>Salut du Bâtonnier</em>, le <em>Salut au Staff</em> (fanion de patrouille) et la <em>Haie d'Honneur au Bâton</em>.</li>
+          </ol>
+        `
+      },
+      {
+        id: "insigne_hymne",
+        title: "VIII. L'Insigne et l'Hymne National des EEUCI (« La Joie au Cœur »)",
+        keywords: ["insigne", "embleme", "croix", "bouclier", "defenses", "elephant", "hymne", "chant", "joie au coeur", "devise", "sois pret", "1928", "fevre"],
+        content: `
+          <p><strong>L'Insigne des EEUCI :</strong> Issu de celui des EEUDF, il associe une <strong>Croix dorée fleurdelisée</strong> (racines protestantes) posée sur un <strong>bouclier bordé de rouge</strong> (Christ protecteur et sang de l'engagement) et <strong>deux défenses d'éléphant</strong> (emblème de la Côte d'Ivoire). La banderole verte porte <em>« EEUCI »</em> et la devise <em>« SOIS PRÊT »</em>, soutenue par un nœud fraternel.</p>
+          <p><strong>L'Hymne National des EEUCI — « La Joie au Cœur » :</strong></p>
+          <blockquote>
+            <em>1<sup>er</sup> Couplet :</em> La joie au cœur, luttons sans cesse, Éclaireurs, Louveteaux, Routiers, pour maintenir notre promesse, tels jadis les vrais chevaliers...<br/>
+            <em>Refrain :</em> En cette ardente confrérie, prêts à servir de notre mieux, notre prochain, notre patrie, premier servi soit notre Dieu !
+          </blockquote>
+        `
+      },
+      {
+        id: "couleurs",
+        title: "IX. Le Service des Couleurs (Montée et Descente)",
+        keywords: ["couleurs", "drapeau", "mat", "drisse", "montee", "descente", "servants", "fer a cheval", "saint-georges"],
+        content: `
+          <p>Le rassemblement se fait en <strong>Fer à Cheval</strong> face au mât, sous les commandements du Chef et l'action de deux <strong>Servants aux Couleurs</strong> :</p>
+          <ul>
+            <li><strong>Montée des Couleurs :</strong> Mise au Prêt, avancée des Servants (salut au drapeau puis à 90° au Chef), libération de la drisse en triangle isocèle sans que le drapeau touche le sol. Au commandement <em>« Envoyez — Scouts, Saluez »</em>, hissée lente jusqu'à bloc, arrimage, salut, puis chant de l'Hymne National de Côte d'Ivoire, de l'Hymne des EEUCI et cri final : <em>« Et par Saint-Georges — Dieu nous garde »</em>.</li>
+            <li><strong>Descente des Couleurs :</strong> Même protocole en sens inverse ; une fois ramené sur l'épaule gauche sans toucher le sol, le drapeau est plié impeccablement et porté sur les avant-bras vers la Maîtrise au commandement <em>« Le Drapeau rejoint la Maîtrise — Scouts, saluez »</em>.</li>
+          </ul>
+        `
+      },
+      {
+        id: "branche_jaune",
+        title: "X. La Branche Jaune : La Meute (8 à 11 ans)",
+        keywords: ["jaune", "meute", "louveteau", "louveteaux", "louvette", "sizaine", "sizenier", "akela", "bagheera", "baloo", "jungle", "kipling", "grand hurlement", "de notre mieux", "patte tendre", "etoile"],
+        content: `
+          <ul>
+            <li><strong>Public & Structure :</strong> Enfants de <strong>8 à 11 ans</strong> répartis en 4 <strong>Sizaines mixtes</strong> de 6 Louveteaux/Louvettes dirigées par un Sizenier et un Second Sizenier (avec un Premier Sizenier).</li>
+            <li><strong>Maîtrise de Meute (« Vieux-Loups ») :</strong> Chef de Meute (<strong>Akela</strong>), Adjoint (<strong>Bagheera</strong>) et Assistant(s) (<strong>Baloo</strong>), inspirés du <em>Livre de la Jungle</em> de Rudyard Kipling.</li>
+            <li><strong>Cadre & Traditions :</strong> Cadre symbolique : <strong>La Chasse</strong>. Devise : <em>« De notre mieux »</em>. Maître-mot : <em>« Nous sommes du même sang »</em>. Loi de la Meute (2 articles : <em>« Le Louveteau ne s'écoute pas lui-même ; le Louveteau écoute toujours le Vieux-Loup »</em>). Instances : Conseil de Sizaine, Conseil des Sizeniers, Rocher du Conseil, Conseil d'Akela.</li>
+            <li><strong>Progression (3 ans) :</strong> Affût → Patte Tendre → Promesse Louveteau → 1<sup>re</sup> Étoile (Territoires) → 2<sup>e</sup> Étoile (Trace de Loup) → Montée à la Troupe.</li>
+          </ul>
+        `
+      },
+      {
+        id: "branche_verte",
+        title: "XI. La Branche Verte : La Troupe (11 à 14 ans)",
+        keywords: ["verte", "troupe", "eclaireur", "eclaireuse", "patrouille", "cp", "pcp", "cour d'honneur", "haute patrouille", "toujours pret", "totem", "noviciat", "aspiranat", "classe"],
+        content: `
+          <ul>
+            <li><strong>Public & Structure :</strong> Pré-adolescents de <strong>11 à 14 ans</strong> répartis en 4 <strong>Patrouilles homogènes (non-mixtes)</strong> de 8 Éclaireurs/Éclaireuses, chacune animée par un Chef de Patrouille (CP) et un Second (SP), coordonnés par un Premier Chef de Patrouille (PCP).</li>
+            <li><strong>Maîtrise de Troupe :</strong> Chef de Troupe (CT), Adjoint (ACT), Assistant(s) (CTA).</li>
+            <li><strong>Cadre & Instances :</strong> Cadre symbolique : <strong>L'Aventure</strong>. Devise : <em>« Toujours Prêt »</em>. Loi Scoute en <strong>10 articles</strong>. Patrouilles identifiées par un animal totem, un cri, deux flots et un fanion ogival ; Étendard de Troupe à 7 ganses. Instances : Conseil de Patrouille, Conseil des CP, Haute Patrouille, Conseil de Troupe, Conseil de Maîtrise, <strong>Cour d'Honneur</strong>.</li>
+            <li><strong>Progression (3 ans) :</strong> Noviciat → Aspiranat → Promesse Scoute → 2<sup>e</sup> Classe → 1<sup>re</sup> Classe → Montée au Poste.</li>
+          </ul>
+        `
+      },
+      {
+        id: "branche_orange",
+        title: "XII. La Branche Orange : Le Poste (14 à 17 ans)",
+        keywords: ["orange", "poste", "pionnier", "pionniere", "entreprise", "defi", "chp", "cour de poste", "plus loin", "compagnonnage", "decouverte"],
+        content: `
+          <ul>
+            <li><strong>Public & Structure :</strong> Adolescents de <strong>14 à 17 ans</strong> répartis en 4 <strong>Équipes homogènes (non-mixtes)</strong> de 7 Pionniers/Pionnières, animées par un Chef d'Équipe (CE) et un Second (SE).</li>
+            <li><strong>Maîtrise de Poste :</strong> Chef de Poste (CHP), Adjoint (ACP), Assistant(s) (CPA).</li>
+            <li><strong>Cadre & Traditions :</strong> Cadre symbolique : <strong>L'Entreprise</strong>. Devise : <em>« Pionnier toujours — Plus loin »</em>. Loi du Pionnier en 10 articles. Équipes nommées d'après des vertus (ex. Courage, Honnêteté, Rigueur). Étendard de Poste rectangulaire orange à croix blanche (90 × 110 cm, 5 ganses). Instances : Conseil d'Équipe, Conseil des CE, Haute Équipe, Comités d'Équipes, Conseil de Poste, <strong>Cour de Poste</strong>.</li>
+            <li><strong>Progression (3 ans) :</strong> Découverte → Engagement Pionnier (Raid Pionnier) → Compagnonnage (Brevets, Défis de 2 ans et Entreprise en 3<sup>e</sup> année) → Départ Pionnier.</li>
+          </ul>
+        `
+      },
+      {
+        id: "branche_rouge",
+        title: "XIII à XXII. La Branche Rouge : Le Clan, le Routier & ses Engagements (17 à 21 ans)",
+        keywords: ["rouge", "clan", "routier", "ainee", "route", "servir", "projet", "service routier", "cour de route", "charte", "engagements", "veillee", "depart routier", "baton fourchu", "hache", "parrain", "flots"],
+        content: `
+          <ul>
+            <li><strong>Public & Structure :</strong> Jeunes adultes de <strong>17 à 21 ans</strong> répartis en 4 <strong>Équipes mixtes</strong> de 6 Routiers/Aînées (noms de personnages historiques exemplaires, ex. Baden-Powell, Martin Luther King, Mandela). Maîtrise : Chef de Clan (CC, ≥ 21 ans), Adjoint (ACC), Assistant(s) (CCA).</li>
+            <li><strong>Cadre Symbolique & Devise :</strong> Cadre : <strong>Le Projet</strong> (action collective d'utilité sociale) et le <strong>Service Routier</strong> (engagement individuel d'au moins 2 ans au profit du Mouvement, de la Religion ou de la Communauté). Devise : <em>« Route pour Servir »</em>. Symboles : la Route, la couleur Rouge, le <strong>Bâton fourchu</strong> (les choix de vie) et la <strong>Hache</strong> (remise au Départ-Routier).</li>
+            <li><strong>Les 5 Engagements du Routier (Loi au Clan) :</strong> (1) Homme d'honneur, (2) Homme de caractère et découvre sa foi, (3) Sens des responsabilités, (4) Responsable de soi, (5) S'informe, se forme et lutte pour un monde humain.</li>
+            <li><strong>Progression (3 à 4 ans) & Flots :</strong> Initiation (<em>Flots gris</em>) → Veillée & Cérémonie d'Engagement Routier → Jeune Routier & Compagnonnage (<em>Flots marron</em>) → Départ Routier / Routier Scout (<em>Flots jaune, vert, orange et rouge</em>).</li>
+          </ul>
+        `
+      },
+      {
+        id: "systeme_equipe",
+        title: "XV & XVI. Le Système d'Équipe et les Postes d'Action",
+        keywords: ["systeme d'equipe", "poste d'action", "secretaire", "tresorier", "intendant", "secouriste", "aumonier", "permutation"],
+        content: `
+          <p>Le <strong>Système d'Équipes</strong> (ou Système de Patrouilles) est un système d'auto-éducation démocratique où chaque membre assume librement un <strong>Poste d'Action</strong> selon ses aptitudes, avec permutation périodique :</p>
+          <ul>
+            <li><strong>Secrétaire :</strong> administration de l'équipe.</li>
+            <li><strong>Trésorier :</strong> gestion des finances.</li>
+            <li><strong>Intendant :</strong> logistique et matériel.</li>
+            <li><strong>Secouriste :</strong> premiers secours.</li>
+            <li><strong>Aumônier :</strong> suivi spirituel et religieux (ainsi que des spécialistes techniques en orientation, matelotage, pionnierisme, transmission).</li>
+          </ul>
+        `
+      },
+      {
+        id: "hierarchie",
+        title: "XVIII & XIX. La Hiérarchie au Scoutisme et les Insignes (Barrettes)",
+        keywords: ["hierarchie", "subordination", "barrette", "barrettes", "insignes hierarchiques", "commissaire", "chef de groupe", "district", "region", "nation", "federation", "bandes"],
+        content: `
+          <p>La hiérarchie scoute est une hiérarchie de service structurée sur 5 échelons (<strong>Unité – Groupe – District – Région – Nation</strong>) s'exprimant à travers la <em>Maîtrise</em> et le <em>Conseil</em> (la Fonction Hiérarchique prime sur le Poste d'Action) :</p>
+          <ul>
+            <li><strong>Meute :</strong> CM (2 barrettes jaunes), CMA (jaunes barrées de gris), ACM (jaunes barrées de marron) ; PS/CS/SS (3, 2 ou 1 bande jaune horizontale sur la manche gauche).</li>
+            <li><strong>Troupe :</strong> CT (2 barrettes vertes), CTA (vertes barrées de gris), ACT (vertes barrées de marron) ; PCP/CP/SCP (3, 2 ou 1 bande blanche verticale sur la poche gauche).</li>
+            <li><strong>Poste :</strong> CHP (2 barrettes bicolores orange-rouge), CPA (barrées de gris), ACP (barrées de marron) ; CE (2 bandes orange et rouge), SE (1 bande orange).</li>
+            <li><strong>Clan :</strong> CC (2 barrettes rouges), CCA (rouges barrées de gris), ACC (rouges barrées de marron) ; CE et SE sans signe distinctif.</li>
+            <li><strong>Échelons supérieurs :</strong> Chef de Groupe (2 barrettes orange), Commissaire de District (2 barrettes violettes), Commissaire de Région (2 barrettes bleu ciel/blanc), Commissaire National (2 barrettes blanches), Commissaire Fédéral (2 barrettes orange-blanc-vert).</li>
+          </ul>
+        `
+      },
+      {
+        id: "fis_omms",
+        title: "XXIII. La Fédération Ivoirienne du Scoutisme (FIS), Région Afrique & OMMS",
+        keywords: ["fis", "federation", "ivoirienne", "cote d'ivoire", "ascci", "eedci", "eeuci", "omms", "wosm", "region afrique", "fleur de lys", "nairobi", "geneve", "1963"],
+        content: `
+          <ul>
+            <li><strong>La Fédération Ivoirienne du Scoutisme (FIS) :</strong> Créée le <strong>6 juin 1963</strong>, siège à Treichville (Abidjan, face à la Piscine d'État), dirigée par un Commissaire Fédéral. Son insigne se porte au-dessus de la poche gauche. Elle regroupe les <strong>3 Associations Scoutes Nationales (ASN)</strong> de Côte d'Ivoire :
+              <br/>1. <strong>Les EEUCI</strong> (créées en 1928 par le Révérend Pasteur Fèvre, obédience Méthodiste Unie) ;
+              <br/>2. <strong>L'ASCCI</strong> (Association des Scouts Catholiques de Côte d'Ivoire, créée en 1937 par le Révérend Père Paul Ray) ;
+              <br/>3. <strong>Les EEDCI</strong> (Éclaireuses et Éclaireurs de Côte d'Ivoire, créés en 1947 par Paul Achy, association laïque).
+            </li>
+            <li><strong>La Région Afrique de l'OMMS :</strong> Bureau régional à Nairobi (Kenya) avec bureaux à Cape Town et Dakar ; insigne porté au-dessus de la poche droite.</li>
+            <li><strong>L'OMMS (Organisation Mondiale du Mouvement Scout) :</strong> Siège à Genève (Suisse), plus de 30 millions de scouts dans plus de 162 pays et territoires. Son insigne est la <strong>Fleur de lys</strong> (boussole indiquant le nord, 3 principes/vertus, 2 étoiles pour la Loi et la Promesse, nœud plat de la fraternité mondiale), cousue sur la poche droite.</li>
+          </ul>
+        `
+      },
+      {
+        id: "feu_de_camp",
+        title: "XXIV. Le Feu de Camp Scout",
+        keywords: ["feu de camp", "bucher", "gardien des legendes", "regisseur", "animateur", "gardien du feu", "courbe", "ban", "bans", "retrait", "flamme"],
+        content: `
+          <p>Moment de délassement fraternel, d'expression artistique et de recueillement (1h à 1h30) organisé autour d'un thème central :</p>
+          <ul>
+            <li><strong>Les 5 acteurs :</strong> Le <em>Gardien des Légendes/Traditions</em> (maître de cérémonie), le <em>Régisseur</em> (enchaînement discret), l'<em>Animateur</em> (ambiance sonore, chants, bans), le <em>Gardien du Feu</em> (bûcher en cône/pyramide/carré, sécurité, alimentation sans fumée) et les <em>Participants</em> (foulard en bonnet, couverture drapée).</li>
+            <li><strong>La Courbe du Feu de Camp :</strong> (1) Mise en train → (2) Allumage (montée progressive) → (3) Point culminant → (4) Début de descente → (5) Reprise (légère remontée) → (6) Retour au calme (prière, chants de retrait <em>« Doucement »</em>, <em>« Les nuages passent »</em>).</li>
+            <li><strong>Règles d'or :</strong> Pas de lampes de poche, pas de carnets de chants, pas d'applaudissements (remplacés par les <strong>bans</strong>), pas d'essence/kérosène à l'allumage, extinction complète à l'eau en fin de soirée.</li>
+          </ul>
+        `
+      },
+      {
+        id: "projet_pedagogique",
+        title: "XXV & XXVI. Projet Éducatif et Proposition Pédagogique des EEUCI",
+        keywords: ["projet educatif", "proposition pedagogique", "coeducation", "mixite", "methode educative", "jeu", "statuts", "2006", "1957", "loi 60-315"],
+        content: `
+          <ul>
+            <li><strong>Repères institutionnels :</strong> Fondés en 1928 à Abidjan-Plateau par le Pasteur Fèvre, reconnus légalement par arrêté <strong>N° 1296/Cab du 05.09.1957</strong> (Loi 60-315 du 21.09.1960), les EEUCI ont adopté leur dénomination inclusive (<em>Éclaireuses et Éclaireurs</em>) le <strong>2 décembre 2006</strong> pour affirmer la coéducation et la mixité.</li>
+            <li><strong>Les 7 piliers de la Méthode Éducative EEUCI :</strong> (1) L'éducation par l'action, (2) La vie en petits groupes, (3) La découverte personnelle, (4) L'éducation et l'engagement aux valeurs de la Loi et de la Promesse, (5) L'utilisation de cadres symboliques, (6) La vie dans la nature, (7) La relation éducative avec l'animateur adulte.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const OFFICIAL_NEWS_SOURCES = [
+      {
+        name: "OMMS — Organisation Mondiale du Mouvement Scout (Actualités)",
+        url: "https://www.scout.org/fr/news",
+        tag: "OMMS / WOSM",
+        desc: "Communiqués mondiaux, Jamborees, programmes Messagers de la Paix et Région Afrique."
+      },
+      {
+        name: "OMMS — Région Afrique du Scoutisme",
+        url: "https://www.scout.org/fr/where-we-work/regions/africa/news",
+        tag: "OMMS Afrique",
+        desc: "Actualités des Organisations Scoutes Nationales africaines, conférences et camps régionaux."
+      },
+      {
+        name: "Fédération Ivoirienne du Scoutisme (FIS) — Page Facebook Officielle",
+        url: "https://www.facebook.com/search/top/?q=F%C3%A9d%C3%A9ration%20Ivoirienne%20du%20Scoutisme",
+        tag: "FIS / Facebook",
+        desc: "Activités fédérales en Côte d'Ivoire (EEUCI, ASCCI, EEDCI), rassemblements nationaux et communiqués."
+      },
+      {
+        name: "EEUCI — Éclaireuses et Éclaireurs Unionistes de Côte d'Ivoire (Facebook)",
+        url: "https://www.facebook.com/search/top/?q=Eclaireuses%20et%20Eclaireurs%20Unionistes%20de%20C%C3%B4te%20d%27Ivoire%20EEUCI",
+        tag: "EEUCI / Facebook",
+        desc: "Actualités nationales, régions (dont la Région de Bouaké), camps nationaux et formations."
+      }
+    ];
+
+    const iaFeed = document.getElementById("ia-feed");
+    const iaForm = document.getElementById("ia-form");
+    const iaInput = document.getElementById("ia-input");
+
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function appendIaBubble(author, htmlContent, isUser = false) {
+      const bubble = document.createElement("div");
+      bubble.className = `bubble ${isUser ? "bubble--user" : "bubble--bot"}`;
+      bubble.innerHTML = `
+        <span class="bubble__author">${escapeHTML(author)}</span>
+        <div>${htmlContent}</div>
+      `;
+      iaFeed.appendChild(bubble);
+      iaFeed.scrollTop = iaFeed.scrollHeight;
+      return bubble;
+    }
+
+    function searchManualKB(query) {
+      const normQuery = normalizeText(query);
+      const words = normQuery.split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+
+      const scored = MANUEL_EEUCI_KB.map((section) => {
+        let score = 0;
+        const normTitle = normalizeText(section.title);
+        const normContent = normalizeText(section.content);
+
+        section.keywords.forEach((kw) => {
+          const nkw = normalizeText(kw);
+          if (normQuery.includes(nkw)) score += 6;
+        });
+
+        words.forEach((w) => {
+          if (normTitle.includes(w)) score += 3;
+          if (normContent.includes(w)) score += 1;
+        });
+
+        return { section, score };
+      })
+        .filter((item) => item.score >= 3)
+        .sort((a, b) => b.score - a.score);
+
+      return scored.slice(0, 2).map((item) => item.section);
+    }
+
+    async function fetchWikipediaSummary(query) {
+      try {
+        const searchUrl = `https://fr.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(
+          query + " scoutisme"
+        )}&format=json&origin=*&srlimit=1`;
+        const res = await fetch(searchUrl);
+        if (!res.ok) return null;
+        const data = await res.json();
+        const hit = data?.query?.search?.[0];
+        if (!hit) return null;
+
+        const summaryRes = await fetch(
+          `https://fr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`
+        );
+        if (!summaryRes.ok) return null;
+        const summary = await summaryRes.json();
+        if (!summary.extract) return null;
+
+        return {
+          title: summary.title,
+          extract: summary.extract,
+          url: summary.content_urls?.desktop?.page || `https://fr.wikipedia.org/wiki/${encodeURIComponent(hit.title)}`
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function renderNewsSourcesBlock(customQuery) {
+      const fbSearch = `https://www.facebook.com/search/top/?q=${encodeURIComponent(customQuery + " scout")}`;
+      const webNewsSearch = `https://www.google.com/search?q=${encodeURIComponent(customQuery + " OMMS FIS EEUCI scoutisme actualités")}`;
+
+      const itemsHtml = OFFICIAL_NEWS_SOURCES.map(
+        (src) => `
+          <li>
+            <strong>[${escapeHTML(src.tag)}]</strong>
+            <a href="${src.url}" target="_blank" rel="noopener noreferrer">${escapeHTML(src.name)}</a>
+            — ${escapeHTML(src.desc)}
+          </li>
+        `
+      ).join("");
+
+      return `
+        <div class="ia-news-box">
+          <p><strong>📡 Portails d'actualités connectés (OMMS, FIS & Facebook) :</strong></p>
+          <ul>
+            ${itemsHtml}
+            <li><strong>[Recherche directe]</strong> <a href="${fbSearch}" target="_blank" rel="noopener noreferrer">Rechercher « ${escapeHTML(customQuery)} » sur Facebook</a> • <a href="${webNewsSearch}" target="_blank" rel="noopener noreferrer">Actualités Web OMMS / FIS</a></li>
+          </ul>
+        </div>
+      `;
+    }
+
+    async function handleIaQuestion(question) {
+      const sender = currentUser ? `${currentUser.prenoms} ${currentUser.nom}` : "Scout";
+      appendIaBubble(sender, `<p>${escapeHTML(question)}</p>`, true);
+
+      const loadingBubble = appendIaBubble(
+        "IA Scoute • Recherche en cours...",
+        "<p>Consultation du Manuel de Formation EEUCI et des sources connectées (OMMS, FIS, Facebook)...</p>",
+        false
+      );
+
+      const normQ = normalizeText(question);
+      const isNewsRequest = /(actualite|actu|nouvelle|info|facebook|omms|fis|evenement|jamboree|camp|communique|publication)/i.test(normQ);
+
+      const matchedSections = searchManualKB(question);
+      let htmlParts = [];
+
+      if (matchedSections.length > 0) {
+        matchedSections.forEach((sec) => {
+          htmlParts.push(`<h4>📘 ${escapeHTML(sec.title)}</h4>${sec.content}`);
+        });
+      }
+
+      if (matchedSections.length === 0 || !isNewsRequest) {
+        const wiki = await fetchWikipediaSummary(question);
+        if (wiki && matchedSections.length === 0) {
+          htmlParts.push(`
+            <h4>🌐 Complément encyclopédique (${escapeHTML(wiki.title)})</h4>
+            <p>${escapeHTML(wiki.extract)}</p>
+            <p><a href="${wiki.url}" target="_blank" rel="noopener noreferrer">Lire l'article complet →</a></p>
+          `);
+        }
+      }
+
+      if (isNewsRequest || matchedSections.length === 0) {
+        htmlParts.push(renderNewsSourcesBlock(question));
+      }
+
+      loadingBubble.querySelector(".bubble__author").textContent = "IA Scoute • Manuel EEUCI, FIS & OMMS";
+      loadingBubble.querySelector("div").innerHTML = htmlParts.join("<hr />");
+      iaFeed.scrollTop = iaFeed.scrollHeight;
+    }
+
+    iaForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = iaInput.value.trim();
+      if (!q) return;
+      iaInput.value = "";
+      handleIaQuestion(q);
+    });
+
+    document.querySelectorAll(".suggestion-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const q = chip.dataset.question || chip.textContent.trim();
+        handleIaQuestion(q);
+      });
+    });
+  </script>
+</body>
+</html>
